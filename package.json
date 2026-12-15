@@ -1,0 +1,95 @@
+{
+  "name": "second-brain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cosmic 3D knowledge graph for Markdown / Obsidian vaults",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort & ELECTRON_DEV=1 electron .; kill %1",
+    "web": "vite --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "start": "vite build && electron .",
+    "test": "node src/lib/parse.test.ts && node src/lib/ops.test.ts && node electron/paths.test.cjs",
+    "dist": "npm run build && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^1.89.0",
+    "marked": "^18.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "main": "electron/main.cjs",
+  "author": "Second Brain contributors",
+  "build": {
+    "appId": "app.secondbrain.desktop",
+    "productName": "Second Brain",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "!electron/*.test.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "sample-vault",
+        "to": "sample-vault"
+      }
+    ],
+    "icon": "electron/icon.png",
+    "artifactName": "Second-Brain-${version}-${os}-${arch}.${ext}",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Office"
+    }
+  },
+  "license": "MIT"
+}
